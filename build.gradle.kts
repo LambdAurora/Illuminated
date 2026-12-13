@@ -5,7 +5,7 @@ import dev.lambdaurora.mcdev.api.ModVersionDependency
 import dev.lambdaurora.mcdev.task.packaging.PackageModrinthTask
 
 plugins {
-	id("net.fabricmc.fabric-loom").version("1.17.+")
+	id("net.fabricmc.fabric-loom").version("1.19.+")
 	id("dev.lambdaurora.mcdev").version("3.0.1+")
 	id("dev.yumi.gradle.licenser").version("4.+")
 }
