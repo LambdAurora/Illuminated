@@ -13,20 +13,25 @@ import dev.lambdaurora.illuminated.Illuminated;
 import dev.lambdaurora.lambdynlights.api.DynamicLightsContext;
 import dev.lambdaurora.lambdynlights.api.DynamicLightsInitializer;
 import dev.yumi.mc.core.api.ModContainer;
-import dev.yumi.mc.core.api.entrypoint.client.ClientModInitializer;
+import dev.yumi.mc.core.api.entrypoint.client.ClientModBootstrapInitializer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.world.entity.LivingEntity;
 
 @Environment(EnvType.CLIENT)
-public class IlluminatedClient implements ClientModInitializer, DynamicLightsInitializer {
+public class IlluminatedClient implements ClientModBootstrapInitializer, DynamicLightsInitializer {
 	public static final IlluminatedClient INSTANCE = new IlluminatedClient();
 
 	@Override
-	public void onInitializeClient(ModContainer mod) {
-		ConditionalItemModelProperties.ID_MAPPER.put(Illuminated.id("on"), FlashlightOnConditionalItemModelProperty.MAP_CODEC);
+	public void onBootstrapClient(ModContainer mod) {
+		Registry.register(
+				BuiltInClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE,
+				Illuminated.id("on"),
+				FlashlightOnConditionalItemModelProperty.MAP_CODEC
+		);
 	}
 
 	@Override

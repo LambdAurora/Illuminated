@@ -36,3 +36,7 @@
 ### 1.3.1
 
 - Fixed missing Yumi MC Foundation library for dedicated server runs.
+
+## 1.4.0
+
+- Updated to Minecraft 26.4.
